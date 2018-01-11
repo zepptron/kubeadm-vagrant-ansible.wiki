@@ -71,8 +71,6 @@ Adjust the following and run it as a playbook with ansible (store as restore.yml
           --key {{ etcd_cert_dir }}/member-{{ etcd_name }}-key.pem \
           --cert {{ etcd_cert_dir }}/member-{{ etcd_name }}.pem \
           --data-dir={{ etcd_data_dir }}"
-  - name: chown
-    shell: "chown -R etcd: {{ etcd_data_dir }}"
   - name: Ensure etcd is started
     systemd:
       name: etcd
