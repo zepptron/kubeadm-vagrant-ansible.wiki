@@ -23,6 +23,7 @@ etcdctl member add {{ IP }} --peer-urls="https://{{ IP }}:2380"
 systemctl start etcd.service
 ```
 ETCD is running with 3 members again.
+Sometimes it's necessary to remove the etcd data directory in order to start etcd. Check this with `systemctl status etcd` and `journalctl -xefu etcd`. It's enough to remove `/var/lib/etcd/data/member`.
 
 ## Broken Node
 
